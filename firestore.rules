@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each signed-in person can reach only the entries under their own account.
+    match /users/{uid}/entries/{entry} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && entry.matches('^(profile|foods|day-[0-9]{4}-[0-9]{2}-[0-9]{2})$');
+    }
+    // Everything else is refused by default.
+  }
+}

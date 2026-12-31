@@ -13,14 +13,29 @@ Both apps share one web address, so clearing browser data for `falgunipatel30.gi
 3. Open **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
 4. Wait a minute or two. The app is at `https://falgunipatel30.github.io/calorie-tracker/`.
 
-The code is public. Your entries are not: they stay in the browser on your phone.
+The code is public. Entries are never stored in this repository.
 
 ## Install it on a phone
 
 - **Android:** open the address in Chrome, then menu > **Add to Home screen**.
 - **iPhone:** open it in Safari, then Share > **Add to Home Screen**.
 
-Entries do not sync between devices. Use **Edit plan > Download backup** and **Restore backup** to move them.
+With Google sign-in on, entries follow each person to any phone. Without it, they stay on that phone; use **Edit plan > Download backup** and **Restore backup** to move them.
+
+## Turn on Google sign-in
+
+1. In the [Firebase console](https://console.firebase.google.com/), create a project.
+2. **Authentication > Sign-in method:** turn on **Google**.
+3. **Authentication > Settings > Authorized domains:** add `falgunipatel30.github.io`.
+4. **Firestore Database:** create a database in production mode, in a region near your users (Mumbai is `asia-south1`).
+5. **Firestore Database > Rules:** replace everything with the contents of `firestore.rules` and publish. Without this, nothing saves.
+6. **Project settings > Your apps:** add a **Web** app and copy the `firebaseConfig` values into `firebase-config.js`:
+
+       window.FIREBASE_CONFIG = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };
+
+These values are safe to publish. Never publish a service account key or private key file.
+
+`firebase.js` is the Firebase JavaScript SDK 13.5.1 (Apache 2.0), bundled so the app works offline. The Outfit font is under the SIL Open Font License.
 
 ## Turn on photo lookup (optional)
 
