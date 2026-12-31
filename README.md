@@ -2,12 +2,16 @@
 
 A phone-friendly web app for logging meals, water, weight, waist and hips. It has more than 500 Indian and world foods, works offline, and installs to the home screen. There is nothing to build: these files are the app.
 
+The app opens at https://falgunipatel30.github.io/calorie-tracker/ once GitHub Pages is on. It links to its companion, [Gym coach](https://falgunipatel30.github.io/gym-coach/).
+
+Both apps share one web address, so clearing browser data for `falgunipatel30.github.io` deletes the entries of both.
+
 ## Put it online with GitHub Pages
 
 1. Create a new **public** repository on GitHub, for example `calorie-tracker`.
 2. Choose **uploading an existing file**, drag in everything from this folder, and commit. `index.html` must sit at the top level, not inside another folder.
 3. Open **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-4. Wait a minute or two. The app is at `https://YOUR-USERNAME.github.io/calorie-tracker/`.
+4. Wait a minute or two. The app is at `https://falgunipatel30.github.io/calorie-tracker/`.
 
 The code is public. Your entries are not: they stay in the browser on your phone.
 
@@ -23,7 +27,7 @@ Entries do not sync between devices. Use **Edit plan > Download backup** and **R
 Photo lookup uses the Claude API, which is paid. The API key must never go in this repository or in the app, so a small Cloudflare Worker holds it.
 
 1. Get an API key from the Claude Console and set a monthly spend limit there.
-2. In `worker/wrangler.toml`, check that `ALLOWED_ORIGIN` is your GitHub Pages address.
+2. In `worker/wrangler.toml`, replace `falgunipatel30`.
 3. In the `worker` folder, run:
 
        npx wrangler login

@@ -47,6 +47,11 @@ addEventListener('DOMContentLoaded', () => {
   <label>Server address<input id="d-url" type="url" placeholder="https://calorie-lookup.example.workers.dev" autocomplete="off"></label><label>Access code<input id="d-key" type="password" autocomplete="off"></label><button type="button" id="d-ai">Save connection</button></details>
   <p style="margin-top:14px"><a href="privacy.html">Privacy</a></p></div>`;
   document.getElementById('plan').append(box);
+  // The companion workout app on the same site
+  const gym = document.createElement('a');
+  gym.href = '../gym-coach/'; gym.textContent = 'Open Gym coach for a workout';
+  gym.style.cssText = 'display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;border-radius:12px;background:var(--btn);color:var(--btnink);font-weight:700;text-decoration:none';
+  document.getElementById('hab').after(gym);
   const $ = i => document.getElementById(i), say = t => $('d-msg').textContent = t;
   $('d-url').value = ai.url || ''; $('d-key').value = ai.code || '';
   $('d-save').onclick = () => {
